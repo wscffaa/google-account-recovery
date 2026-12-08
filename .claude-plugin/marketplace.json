@@ -1,0 +1,42 @@
+{
+  "name": "google-account-recovery",
+  "owner": {
+    "name": "wscffaa",
+    "email": "wscffaa@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Cross-host Agent Skill for Google account risk-downgrade recovery (HK/TW/SG proxy isolation, Incognito + Cloud Shell, Passkey/TOTP hardening) and differentiated appeals with a read-only Python 3 linter.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "google-account-recovery",
+      "description": "Risk-downgrade recovery SOP (HK/TW/SG proxy isolation, Incognito + Cloud Shell, Passkey/TOTP hardening) and differentiated disabled-account appeal playbook with a pure stdlib read-only appeal linter.",
+      "version": "1.0.0",
+      "author": {
+        "name": "wscffaa",
+        "email": "wscffaa@users.noreply.github.com"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/google-account-recovery"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/wscffaa/google-account-recovery",
+      "repository": "https://github.com/wscffaa/google-account-recovery",
+      "keywords": [
+        "google-account-recovery",
+        "account-recovery",
+        "agent-skill",
+        "claude-code",
+        "codex",
+        "cloud-shell",
+        "passkey",
+        "totp",
+        "appeal-linter",
+        "security"
+      ]
+    }
+  ]
+}

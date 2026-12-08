@@ -1,0 +1,30 @@
+name: Feature Request
+description: Propose an improvement to the recovery playbook or appeal linter
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals must preserve the human-only boundary for passwords, 2FA/SMS, CAPTCHA, and final appeal submission, and use sanitized RFC 2606 placeholders only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What recovery scenario or linter gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the requested workflow or CLI behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and privacy considerations
+      description: Confirm no anti-bot bypass, credential storage, or PII exposure is introduced.
+    validations:
+      required: false

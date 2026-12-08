@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug in the skill playbook, appeal linter, or tests
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include real email addresses, personal names, phone numbers, credentials, cookies, proxy node names, or real IP addresses. Use RFC 2606 placeholders (`example.com`, `<EMAIL_1>`).
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Exact command or workflow step to reproduce the issue.
+      placeholder: |
+        python3 skills/google-account-recovery/scripts/check_appeal_text.py --text "..." --json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and agent host (e.g., macOS 15, Python 3.12, Claude Code).
+    validations:
+      required: false

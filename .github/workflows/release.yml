@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Run Python unit tests and hygiene checks
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+  publish:
+    name: Publish GitHub Release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Verify remote tag matches checked-out commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          REF_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}")"
+          OBJ_TYPE="$(jq -r '.object.type' <<< "$REF_JSON")"
+          OBJ_SHA="$(jq -r '.object.sha' <<< "$REF_JSON")"
+          while [[ "$OBJ_TYPE" == "tag" ]]; do
+            TAG_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${OBJ_SHA}")"
+            OBJ_TYPE="$(jq -r '.object.type' <<< "$TAG_JSON")"
+            OBJ_SHA="$(jq -r '.object.sha' <<< "$TAG_JSON")"
+          done
+          if [[ "$OBJ_TYPE" != "commit" || -z "$OBJ_SHA" || "$OBJ_SHA" != "$GITHUB_SHA" ]]; then
+            echo "error: remote tag ${TAG} (${OBJ_TYPE}:${OBJ_SHA:-missing}) does not match checked-out commit ${GITHUB_SHA}" >&2
+            exit 1
+          fi
+
+      - name: Generate SHA256SUMS for skills/google-account-recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd skills/google-account-recovery && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > SHA256SUMS.txt
+          if [[ ! -s SHA256SUMS.txt ]]; then
+            echo "error: generated SHA256SUMS.txt is empty" >&2
+            exit 1
+          fi
+          cat SHA256SUMS.txt
+
+      - name: Create or verify GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VIEW_ERR="$(mktemp)"
+          trap 'rm -f "$VIEW_ERR"' EXIT
+          if VIEW_OUT="$(gh release view "$TAG" --json assets 2>"$VIEW_ERR")"; then
+            ASSET_STATE="$(jq -er '
+              if (type == "object")
+                 and (.assets | type == "array")
+                 and all(.assets[]; (type == "object") and (.name | type == "string"))
+              then
+                if any(.assets[]; .name == "SHA256SUMS.txt") then "present" else "missing" end
+              else
+                error("invalid assets schema")
+              end
+            ' <<< "$VIEW_OUT")" || {
+              echo "error: invalid release metadata JSON from gh release view" >&2
+              exit 1
+            }
+            if [[ "$ASSET_STATE" == "present" ]]; then
+              TMP_DIR="$(mktemp -d)"
+              trap 'rm -rf "$TMP_DIR" "$VIEW_ERR"' EXIT
+              gh release download "$TAG" --pattern 'SHA256SUMS.txt' --dir "$TMP_DIR"
+              if cmp -s "$TMP_DIR/SHA256SUMS.txt" SHA256SUMS.txt; then
+                echo "Release $TAG already has identical SHA256SUMS.txt"
+              else
+                echo "error: existing release $TAG has a different SHA256SUMS.txt; refusing to overwrite" >&2
+                exit 1
+              fi
+            elif [[ "$ASSET_STATE" == "missing" ]]; then
+              gh release upload "$TAG" SHA256SUMS.txt
+            else
+              echo "error: unexpected asset state: $ASSET_STATE" >&2
+              exit 1
+            fi
+          else
+            if grep -Eqi 'release not found|HTTP 404' "$VIEW_ERR"; then
+              gh release create "$TAG" SHA256SUMS.txt --verify-tag --title "$TAG" --generate-notes
+            else
+              echo "error: failed to inspect release $TAG:" >&2
+              cat "$VIEW_ERR" >&2
+              exit 1
+            fi
+          fi

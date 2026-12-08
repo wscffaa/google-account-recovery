@@ -1,0 +1,24 @@
+{
+  "name": "google-account-recovery",
+  "version": "1.0.0",
+  "description": "Risk-downgrade recovery SOP (HK/TW/SG proxy isolation, Incognito + Cloud Shell, Passkey/TOTP hardening) and differentiated disabled-account appeal playbook with a pure stdlib read-only appeal linter.",
+  "author": {
+    "name": "wscffaa",
+    "email": "wscffaa@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/wscffaa/google-account-recovery",
+  "repository": "https://github.com/wscffaa/google-account-recovery",
+  "license": "MIT",
+  "keywords": [
+    "google-account-recovery",
+    "account-recovery",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "cloud-shell",
+    "passkey",
+    "totp",
+    "appeal-linter",
+    "security"
+  ]
+}
