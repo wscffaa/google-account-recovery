@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440" width="540" height="440"
+     xml:lang="zh-CN" role="img" aria-labelledby="title desc"
+     font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" fill="#D6E0EF">
+  <title id="title">本人申诉草稿的本地复核流程</title>
+  <desc id="desc">本地脚本读取草稿并提示问题。本人核实事实，决定是否提交。</desc>
+
+  <g stroke="#AFBED0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 104v30m-9-9 9 9 9-9"/>
+    <path d="M55 264v30m-9-9 9 9 9-9"/>
+  </g>
+
+  <rect x="2" y="2" width="536" height="100" rx="19" fill="#122747" stroke="#9AC4FF" stroke-width="2"/>
+  <g transform="translate(55 52)" stroke="#9AC4FF" stroke-width="3" stroke-linejoin="round" fill="none">
+    <path d="M-18-23H6l12 12v34h-36z M6-23v12h12 M-10 0h20 M-10 10H4"/>
+  </g>
+  <text x="104" y="44" font-size="26" font-weight="bold" fill="#F5F8FF">1. 本人的申诉草稿</text>
+  <text x="104" y="77">只写自己能核实的事实。</text>
+
+  <rect x="2" y="140" width="536" height="122" rx="19" fill="#0E332F" stroke="#75E5CC" stroke-width="2"/>
+  <g transform="translate(55 201)" stroke="#75E5CC" stroke-width="3" stroke-linecap="round" fill="none">
+    <rect x="-25" y="-20" width="50" height="40" rx="6"/>
+    <path d="M-14-7l8 7-8 7 M0 8h13"/>
+  </g>
+  <text x="104" y="175" font-size="26" font-weight="bold" fill="#F5F8FF">2. 本地文本检查</text>
+  <text x="104" y="208" font-family="monospace" fill="#75E5CC">check_appeal_text.py</text>
+  <text x="104" y="239">检查长度、占位符和邮箱地址</text>
+
+  <rect x="2" y="300" width="536" height="138" rx="19" fill="#392B19" stroke="#FFD088" stroke-width="2"/>
+  <g transform="translate(55 369)" stroke="#FFD088" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cy="-11" r="11"/>
+    <path d="M-22 22c0-25 44-25 44 0"/>
+  </g>
+  <text x="104" y="340" font-size="26" font-weight="bold" fill="#F5F8FF">3. 本人复核</text>
+  <text x="104" y="375">逐条核对提示与原文，</text>
+  <text x="104" y="406">自行决定是否提交申诉。</text>
+</svg>

@@ -18,4 +18,8 @@ Contributors and maintainers pledge to keep participation in `google-account-rec
 
 ## Reporting
 
-Report conduct concerns directly to the repository maintainer via `https://github.com/wscffaa`. Keep conduct reports separate from GitHub Security Advisories, which are reserved for technical security vulnerabilities.
+Report conduct concerns to the [repository maintainer](https://github.com/wscffaa) through **Report to repository admins** when GitHub offers that option. The profile identifies the maintainer. It does not provide a private inbox.
+
+For harassment or abuse, especially if the maintainer is involved or that option is missing, follow [GitHub’s reporting instructions](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam). Keep personal details out of public threads.
+
+GitHub Security Advisories are reserved for security vulnerabilities.

@@ -11,6 +11,6 @@
 <!-- List the exact verification commands you ran and their outcomes. -->
 
 - [ ] `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v`
-- [ ] `gitleaks detect --source "$PWD" --no-git --redact`
+- [ ] `gitleaks dir --redact=100 .`
 - [ ] Confirmed zero personal names, real emails, private proxy node names, or real IP addresses
 - [ ] Confirmed passwords, 2FA/SMS, CAPTCHA, and final submission remain strictly human-only

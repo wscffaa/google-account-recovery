@@ -12,7 +12,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = REPO_ROOT / "skills" / "google-account-recovery" / "scripts" / "check_appeal_text.py"
@@ -613,6 +616,171 @@ class TestRepositoryHygiene(unittest.TestCase):
 
         gif_size = (REPO_ROOT / ".github" / "assets" / "linter-demo.gif").stat().st_size
         self.assertLess(gif_size, 350 * 1024, msg=f"linter-demo.gif too large: {gif_size} bytes")
+
+
+class GuideMedia(HTMLParser):
+    """Keep the associations between links, badges and picture fallbacks."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__()
+        self.link = None
+        self.images = []
+        self.pictures = []
+        self.picture = None
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs) -> None:
+        attributes = dict(attrs)
+        if tag == "a":
+            self.link = attributes.get("href")
+        elif tag == "picture":
+            self.picture = []
+        elif tag in ("source", "img") and self.picture is not None:
+            self.picture.append((tag, attributes))
+        elif tag == "img":
+            self.images.append((self.link, attributes))
+
+    def handle_endtag(self, tag) -> None:
+        if tag == "a":
+            self.link = None
+        elif tag == "picture":
+            self.pictures.append(self.picture)
+            self.picture = None
+
+
+class TestPublicGuides(unittest.TestCase):
+    guides = {
+        "README.md": ("English | [中文](README.zh.md)", "workflow", "en"),
+        "README.zh.md": ("[English](README.md) | 中文", "workflow-zh", "zh-CN"),
+    }
+
+    def setUp(self) -> None:
+        self.texts = {
+            name: re.sub(r"<!--.*?-->", "", (REPO_ROOT / name).read_text(encoding="utf-8"), flags=re.S)
+            for name in self.guides
+        }
+
+    def test_language_switch_and_trust_links(self) -> None:
+        docs = (
+            "SAFETY.md", "THIRD_PARTY_NOTICES.md", "SECURITY.md",
+            "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "LICENSE",
+        )
+        for doc in docs:
+            self.assertTrue((REPO_ROOT / doc).is_file(), doc)
+            self.assertTrue((REPO_ROOT / doc).read_text(encoding="utf-8").strip(), doc)
+        for name, text in self.texts.items():
+            with self.subTest(guide=name):
+                self.assertIn(self.guides[name][0], text.split("## ", 1)[0].splitlines())
+                for doc in docs:
+                    self.assertIn(f"]({doc})", text)
+
+    def test_main_workflow_badge(self) -> None:
+        project = "wscffaa/google-account-recovery"
+        workflow = "test-skill.yml"
+        target = f"https://github.com/{project}/actions/workflows/{workflow}?query=branch%3Amain"
+        expected = f"https://img.shields.io/github/actions/workflow/status/{project}/{workflow}"
+        spec = (REPO_ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8")
+        self.assertIn("  push:\n    branches:\n      - main\n", spec)
+        self.assertIn("python3 -m unittest discover -s tests -p 'test_*.py'", spec)
+        for name, text in self.texts.items():
+            with self.subTest(guide=name):
+                self.assertNotRegex(unquote(text), r"(?i)img\.shields\.io/badge/[^\s\"<>]*passing")
+                badges = [img for link, img in GuideMedia(text).images if link == target]
+                self.assertEqual(len(badges), 1)
+                self.assertNotIn("srcset", badges[0])
+                src = urlsplit(badges[0]["src"])
+                self.assertEqual(src._replace(query="").geturl(), expected)
+                self.assertEqual(parse_qs(src.query, keep_blank_values=True), {
+                    "branch": ["main"], "style": ["flat-square"], "label": ["tests (main)"],
+                })
+                self.assertIn("main", badges[0]["alt"])
+
+    def test_localized_pictures(self) -> None:
+        for name, text in self.texts.items():
+            _, workflow, lang = self.guides[name]
+            with self.subTest(guide=name):
+                pictures = GuideMedia(text).pictures
+                self.assertEqual(len(pictures), 2)
+                for picture, stem in zip(pictures, ("hero", workflow)):
+                    self.assertEqual([tag for tag, _ in picture], ["source", "source", "img"])
+                    dark, light, fallback = [attrs for _, attrs in picture]
+                    backgrounds = []
+                    for theme, source in (("dark", dark), ("light", light)):
+                        path = f".github/assets/{stem}-{theme}.svg"
+                        self.assertEqual(source["media"], f"(prefers-color-scheme: {theme})")
+                        self.assertEqual(source["srcset"], path)
+                        self.assertTrue((REPO_ROOT / path).is_file(), path)
+                        if stem == workflow:
+                            backgrounds.append(self.check_diagram(REPO_ROOT / path, lang))
+                    if stem == workflow:
+                        self.assertNotEqual(backgrounds[0], backgrounds[1], "Expected distinct card colors")
+                    self.assertNotIn("srcset", fallback)
+                    self.assertEqual(fallback["src"], light["srcset"])
+                    self.assertTrue(fallback["alt"].strip())
+
+    def check_diagram(self, path: Path, lang: str) -> str:
+        svg = path.read_text(encoding="utf-8")
+        self.assertNotRegex(svg, r"(?i)<!DOCTYPE|<!ENTITY|<\?|url\s*\(")
+        root = ET.fromstring(svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        self.assertEqual(root.tag, ns + "svg")
+        self.assertEqual(root.get("{http://www.w3.org/XML/1998/namespace}lang"), lang)
+        self.assertEqual(root.get("role"), "img")
+        for tag in ("title", "desc"):
+            self.assertIn(tag, root.get("aria-labelledby", "").split())
+            self.assertTrue(root.findtext(f"{ns}{tag}[@id='{tag}']", "").strip())
+        allowed = {ns + tag for tag in ("svg", "title", "desc", "rect", "path", "g", "circle", "text")}
+        for element in root.iter():
+            self.assertIn(element.tag, allowed)
+            for attr in element.attrib:
+                self.assertNotRegex(attr, r"(?i)(?:^|\})(?:on\w*|href|style)$")
+        labels = " ".join(node.text or "" for node in root.iter(ns + "text"))
+        self.assertIn("check_appeal_text.py", labels)
+        self.assertIn("本人复核" if lang == "zh-CN" else "Your review", labels)
+        return root.find(ns + "rect").attrib["fill"].lower()
+
+    def test_offline_copy_prompts(self) -> None:
+        sample = "This is a fictional draft for a local check."
+        command = (
+            f"printf '%s' '{sample}' |\n"
+            "  python3 -I -S -B skills/google-account-recovery/scripts/check_appeal_text.py --file - --json"
+        )
+        for name, text in self.texts.items():
+            with self.subTest(guide=name):
+                section = text.partition("\n## Copy-to-Agent\n")[2].partition("\n## ")[0]
+                blocks = re.findall(r"^```text\n(.+?)\n```$", section, re.M | re.S)
+                self.assertEqual(len(blocks), 1)
+                self.assertIn("SAFETY.md", blocks[0])
+                self.assertIn(command, blocks[0])
+                limits = ("禁止安装、联网", "登录", "凭据", "绕过验证或提交任何内容") if name == "README.zh.md" else (
+                    "Do not install", "sign in", "credentials", "bypass checks or submit anything",
+                )
+                for limit in limits:
+                    self.assertIn(limit, blocks[0])
+                self.assertIn(f"```sh\n{command}\n```", text)
+        # Exercise only trusted arguments. Never execute shell code copied out of a README.
+        result = _run_linter(["--file", "-", "--json"], stdin_text=sample)
+        self.assertEqual(result.returncode, 0)
+        report = json.loads(result.stdout)
+        self.assertEqual((report["overall"], report["charCount"]), ("WARN", len(sample)))
+        self.assertEqual([c["id"] for c in report["checks"] if c["status"] == "WARN"], ["length"])
+
+    def test_asset_notices_and_reporting(self) -> None:
+        notices = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        for asset in (".claude-plugin/icon.png", ".github/social-preview.png", ".github/assets/linter-demo.gif"):
+            self.assertIn(f"]({asset})", notices)
+        conduct = (REPO_ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
+        self.assertIn("https://github.com/wscffaa)", conduct)
+        self.assertIn("/reporting-abuse-or-spam)", conduct)
+        self.assertNotIn("/security/advisories", conduct)
+        self.assertIn("](LICENSE)", notices)
+        self.assertIn("remain unverified", notices)
+        security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("If **Report a vulnerability** is available", security)
+        self.assertNotIn("72 hours", security)
+        self.assertIn("SECURITY.md", (REPO_ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8"))
+        self.assertIn("MIT License", (REPO_ROOT / "LICENSE").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

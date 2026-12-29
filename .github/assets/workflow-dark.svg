@@ -1,83 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Google Account Recovery and Appeal Decision Workflow (Dark)">
-  <defs>
-    <marker id="arrowBlueDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58A6FF"/>
-    </marker>
-    <marker id="arrowGreenDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3FB950"/>
-    </marker>
-    <marker id="arrowAmberDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D29922"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440" width="540" height="440"
+     xml:lang="en" role="img" aria-labelledby="title desc"
+     font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" fill="#D6E0EF">
+  <title id="title">How to review your own appeal</title>
+  <desc id="desc">A local checker reads your draft. Only you review the facts and decide whether to submit.</desc>
 
-  <!-- Canvas -->
-  <rect x="0" y="0" width="960" height="440" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
-
-  <!-- Header -->
-  <text x="28" y="38" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Recovery &amp; Appeal Decision Workflow</text>
-  <rect x="614" y="18" width="318" height="28" rx="14" fill="#1F2937" stroke="#F85149" stroke-opacity="0.65" stroke-width="1.2"/>
-  <text x="773" y="37" text-anchor="middle" fill="#FFA198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Human-Only: Password / 2FA / CAPTCHA / Submit</text>
-
-  <!-- Stage 1 -->
-  <g transform="translate(28, 66)">
-    <rect x="0" y="0" width="268" height="122" rx="12" fill="#161B22" stroke="#388BFD" stroke-width="1.5"/>
-    <rect x="14" y="14" width="76" height="22" rx="11" fill="#1F3A5F"/>
-    <text x="52" y="29" text-anchor="middle" fill="#79C0FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">STAGE 1</text>
-    <text x="14" y="58" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">1. Proxy Isolation</text>
-    <text x="14" y="80" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">HK node (fallback: TW / SG)</text>
-    <text x="14" y="100" fill="#FFA198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Never JP (0005) or US (244444) · AI untouched</text>
+  <g stroke="#AFBED0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 104v30m-9-9 9 9 9-9"/>
+    <path d="M55 264v30m-9-9 9 9 9-9"/>
   </g>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="296" y1="127" x2="340" y2="127" stroke="#58A6FF" stroke-width="2" marker-end="url(#arrowBlueDark)"/>
-
-  <!-- Stage 2 -->
-  <g transform="translate(346, 66)">
-    <rect x="0" y="0" width="286" height="122" rx="12" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>
-    <rect x="14" y="14" width="76" height="22" rx="11" fill="#1F3A5F"/>
-    <text x="52" y="29" text-anchor="middle" fill="#79C0FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">STAGE 2</text>
-    <text x="14" y="58" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">2. Incognito + Cloud Shell</text>
-    <text x="14" y="80" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Fresh window → shell.cloud.google.com</text>
-    <text x="14" y="100" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Human-only Login, Password, 2FA &amp; CAPTCHA</text>
+  <rect x="2" y="2" width="536" height="100" rx="19" fill="#122747" stroke="#9AC4FF" stroke-width="2"/>
+  <g transform="translate(55 52)" stroke="#9AC4FF" stroke-width="3" stroke-linejoin="round" fill="none">
+    <path d="M-18-23H6l12 12v34h-36z M6-23v12h12 M-10 0h20 M-10 10H4"/>
   </g>
+  <text x="104" y="44" font-size="26" font-weight="bold" fill="#F5F8FF">1. Your appeal draft</text>
+  <text x="104" y="77">Use facts you can verify.</text>
 
-  <!-- Arrow 2 -> Stage 3 -->
-  <line x1="632" y1="127" x2="676" y2="127" stroke="#58A6FF" stroke-width="2" marker-end="url(#arrowBlueDark)"/>
-
-  <!-- Stage 3 -->
-  <g transform="translate(682, 66)">
-    <rect x="0" y="0" width="250" height="122" rx="12" fill="#161B22" stroke="#8B949E" stroke-width="1.5"/>
-    <rect x="14" y="14" width="76" height="22" rx="11" fill="#21262D"/>
-    <text x="52" y="29" text-anchor="middle" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">STAGE 3</text>
-    <text x="14" y="58" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">3. Post-Submit Cooling</text>
-    <text x="14" y="80" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Restore everyday node · wait 12h–2d</text>
-    <text x="14" y="100" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">No retries · No virtual SMS · Takeout fallback</text>
+  <rect x="2" y="140" width="536" height="122" rx="19" fill="#0E332F" stroke="#75E5CC" stroke-width="2"/>
+  <g transform="translate(55 201)" stroke="#75E5CC" stroke-width="3" stroke-linecap="round" fill="none">
+    <rect x="-25" y="-20" width="50" height="40" rx="6"/>
+    <path d="M-14-7l8 7-8 7 M0 8h13"/>
   </g>
+  <text x="104" y="175" font-size="26" font-weight="bold" fill="#F5F8FF">2. Local text check</text>
+  <text x="104" y="208" font-family="monospace" fill="#75E5CC">check_appeal_text.py</text>
+  <text x="104" y="239">Length, placeholders and email</text>
 
-  <!-- Branch arrows from Stage 2 down to Branch A and Branch B -->
-  <path d="M 440 188 V 222 H 230 V 248" fill="none" stroke="#3FB950" stroke-width="2" marker-end="url(#arrowGreenDark)"/>
-  <path d="M 540 188 V 222 H 712 V 248" fill="none" stroke="#D29922" stroke-width="2" marker-end="url(#arrowAmberDark)"/>
-
-  <!-- Branch A: Active -->
-  <g transform="translate(28, 254)">
-    <rect x="0" y="0" width="424" height="156" rx="12" fill="#0F2419" stroke="#3FB950" stroke-width="1.5"/>
-    <rect x="16" y="14" width="142" height="24" rx="12" fill="#1B4332"/>
-    <text x="87" y="30" text-anchor="middle" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">BRANCH A · ACTIVE</text>
-    <text x="16" y="62" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Downgraded into Cloud Shell</text>
-    <text x="16" y="88" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">1. Open myaccount.google.com/security in same session</text>
-    <text x="16" y="110" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Enroll Passkey + TOTP + 10 Offline Backup Codes</text>
-    <text x="16" y="132" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">3. Re-sign into Google App / YouTube on trusted phone</text>
+  <rect x="2" y="300" width="536" height="138" rx="19" fill="#392B19" stroke="#FFD088" stroke-width="2"/>
+  <g transform="translate(55 369)" stroke="#FFD088" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cy="-11" r="11"/>
+    <path d="M-22 22c0-25 44-25 44 0"/>
   </g>
-
-  <!-- Branch B: Disabled -->
-  <g transform="translate(476, 254)">
-    <rect x="0" y="0" width="456" height="156" rx="12" fill="#271E0F" stroke="#D29922" stroke-width="1.5"/>
-    <rect x="16" y="14" width="158" height="24" rx="12" fill="#4A3512"/>
-    <text x="95" y="30" text-anchor="middle" fill="#F2CC60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">BRANCH B · DISABLED</text>
-    <text x="16" y="62" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Differentiated 3-Step Appeal</text>
-    <text x="16" y="88" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">1. Draft 750–900 char EN appeal (zero proxy / COPPA words)</text>
-    <text x="16" y="110" fill="#F2CC60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">2. Lint via check_appeal_text.py (--compare anti-correlation)</text>
-    <text x="16" y="132" fill="#FFA198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">3. Present EN/ZH + Step-3 email → Human Final Approval</text>
-  </g>
+  <text x="104" y="340" font-size="26" font-weight="bold" fill="#F5F8FF">3. Your review</text>
+  <text x="104" y="375">Check each flag and decide</text>
+  <text x="104" y="406">whether to submit the appeal.</text>
 </svg>

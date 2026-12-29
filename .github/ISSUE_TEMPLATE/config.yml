@@ -2,7 +2,10 @@ blank_issues_enabled: false
 contact_links:
   - name: FAQ & Safety Boundaries
     url: https://github.com/wscffaa/google-account-recovery#faq--safety-boundaries
-    about: Check common recovery questions, HK/TW/SG routing notes, and human-only security boundaries before opening an issue.
-  - name: Security Advisories
-    url: https://github.com/wscffaa/google-account-recovery/security/advisories/new
-    about: Report redaction leaks or security issues privately instead of opening a public issue.
+    about: Review the limits of the offline checker and the steps reserved for the account owner.
+  - name: Security policy
+    url: https://github.com/wscffaa/google-account-recovery/blob/main/SECURITY.md
+    about: Keep vulnerability details private. Check the reporting instructions before sharing any details.
+  - name: Conduct concerns
+    url: https://github.com/wscffaa/google-account-recovery/blob/main/CODE_OF_CONDUCT.md
+    about: Use the conduct reporting options for harassment or abuse.
